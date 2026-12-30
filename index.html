@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a3c" />
+  <meta name="description" content="SANTA GOES INDIE: The Last Christmas Hustle — an original HTML5 Canvas holiday delivery game." />
+  <title>SANTA GOES INDIE — The Last Christmas Hustle</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="game-root" aria-label="Santa Goes Indie game">
+    <canvas id="game-canvas" aria-label="Game canvas"></canvas>
+
+    <section id="intro-screen" class="screen intro-screen" aria-live="polite">
+      <div class="intro-top">
+        <span id="intro-scene-badge" class="scene-badge">SCENE 1 · SANTA INC.</span>
+        <button id="skip-intro" class="ghost-button">Skip intro <span>↵</span></button>
+      </div>
+      <div id="intro-caption" class="intro-caption">
+        <span id="intro-speaker" class="speaker-tag">NARRATOR</span>
+        <p id="intro-subtitle">The Last Christmas Hustle</p>
+      </div>
+      <div class="intro-progress"><span id="intro-progress-bar"></span></div>
+    </section>
+
+    <section id="menu-screen" class="screen menu-screen hidden">
+      <div class="menu-card panel-glass">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true"><span>★</span></div>
+          <div>
+            <p class="eyebrow">SANTA INC. TERMINATED HIM.</p>
+            <h1>SANTA<br /><em>GOES INDIE</em></h1>
+          </div>
+        </div>
+        <p class="menu-deck">No corporate funding. No sleigh lease. Just one stubborn Santa, a hungry crew, and a delivery route that starts tonight.</p>
+        <div class="menu-actions">
+          <button id="start-button" class="primary-button"><span class="button-icon">▶</span> Start the hustle</button>
+          <button id="replay-intro-button" class="secondary-button">Watch the origin story</button>
+        </div>
+        <div class="menu-tip"><span class="tip-dot"></span><strong>Tip:</strong> steer with WASD / arrows to dodge clouds, collect gifts & hit SPACE to deliver.</div>
+        <div class="menu-footer"><span>Keyboard: WASD / Arrows · Space to deliver</span><span>Build 1.1 · Canvas edition</span></div>
+      </div>
+      <div class="menu-badge">NORTH POLE<br /><strong>BOOTSTRAPPED</strong></div>
+    </section>
+
+    <section id="hud" class="hud hidden" aria-label="Game status">
+      <div class="hud-brand"><span class="hud-star">★</span><span>INDIE<br /><b>DELIVERY CO.</b></span></div>
+      <div class="hud-stats">
+        <div class="stat"><span class="stat-label">SCORE</span><strong id="points-value">0</strong><span class="stat-sub">GOAL <b id="best-value">10000</b></span></div>
+        <div class="stat"><span class="stat-label">DELIVERED</span><strong id="score-value">0</strong><span class="stat-sub">∞</span></div>
+        <div class="stat"><span class="stat-label">GIFTS</span><strong id="collected-value">0</strong></div>
+        <div class="stat"><span class="stat-label">MISSED</span><strong id="miss-value">0</strong></div>
+        <div class="stat"><span class="stat-label">PRESENTS</span><strong id="present-value">∞</strong></div>
+        <div class="stat level-stat"><span class="stat-label">ROUTE</span><strong id="level-value">01</strong><span id="level-name" class="stat-sub">LAUNCH</span></div>
+      </div>
+      <div class="hud-actions"><button id="mute-button" class="hud-button" aria-label="Mute audio">♫</button><button id="pause-button" class="hud-button" aria-label="Pause game">Ⅱ</button></div>
+    </section>
+
+    <div id="power-badge" class="power-badge hidden" role="status" aria-live="polite"></div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <section id="pause-screen" class="screen modal-screen hidden">
+      <div class="modal-card panel-glass">
+        <p class="eyebrow">ROUTE ON HOLD</p>
+        <h2>Take five, boss.</h2>
+        <p>The reindeer union is asking for snacks. Your route is safe.</p>
+        <div class="modal-actions"><button id="resume-button" class="primary-button">Resume route</button><button id="restart-button" class="secondary-button">Restart route</button><button id="pause-menu-button" class="text-button">Back to main menu</button></div>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen modal-screen hidden">
+      <div class="modal-card result-card panel-glass">
+        <div id="result-stamp" class="result-stamp">ROUTE COMPLETE</div>
+        <p id="result-kicker" class="eyebrow">THE NORTH POLE HAS A NEW MVP</p>
+        <h2 id="result-title">You made it work.</h2>
+        <p id="result-copy">Turns out a little grit beats a giant payroll.</p>
+        <div class="result-score"><span id="result-score">10</span><small>perfect deliveries</small></div>
+        <div class="modal-actions"><button id="play-again-button" class="primary-button">Run it back</button><button id="result-menu-button" class="secondary-button">Main menu</button></div>
+      </div>
+    </section>
+
+    <div id="mobile-controls" class="mobile-controls hidden" aria-label="Touch controls">
+      <div class="dpad" role="group" aria-label="Movement controls">
+        <button id="up-control" class="control-button dpad-up" aria-label="Move up">↑</button>
+        <button id="left-control" class="control-button dpad-left" aria-label="Move left">←</button>
+        <button id="down-control" class="control-button dpad-down" aria-label="Move down">↓</button>
+        <button id="right-control" class="control-button dpad-right" aria-label="Move right">→</button>
+      </div>
+      <button id="drop-control" class="drop-button" aria-label="Deliver present"><span>✦</span> DROP</button>
+    </div>
+
+    <section id="settings-panel" class="settings-panel panel-glass hidden" aria-label="Audio settings">
+      <div class="settings-head"><span>Audio controls</span><button id="close-settings" class="close-button" aria-label="Close settings">×</button></div>
+      <label class="volume-row">Master volume <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.6" /></label>
+      <button id="settings-mute" class="secondary-button">Mute music & effects</button>
+    </section>
+  </main>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>

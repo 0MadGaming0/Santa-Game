@@ -1,0 +1,8 @@
+{
+  "name": "santa-goes-indie",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/game-rules.test.js"
+  }
+}
