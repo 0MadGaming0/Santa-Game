@@ -17,12 +17,12 @@
   font-synthesis: none;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; overflow: hidden; background: var(--ink); }
-body { min-height: 100vh; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--ink); overscroll-behavior: none; }
+body { height: 100svh; height: 100dvh; height: var(--app-height, 100dvh); touch-action: manipulation; }
 button, input { font: inherit; }
 button { cursor: pointer; border: 0; color: inherit; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-#game-root { position: relative; width: 100vw; height: 100vh; min-height: 540px; overflow: hidden; background: var(--ink); }
+#game-root { position: relative; width: 100%; height: 100svh; height: 100dvh; height: var(--app-height, 100dvh); overflow: hidden; background: var(--ink); touch-action: none; }
 #game-canvas { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #101a3c; touch-action: none; }
 .hidden { display: none !important; }
 .screen { position: absolute; inset: 0; }
@@ -93,15 +93,15 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 .result-score small { color: #c3cee3; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .primary-button:active, .secondary-button:active, .hud-button:active, .control-button:active, .drop-button:active { transform: scale(.94); }
 .power-badge { position: absolute; top: 78px; left: 27px; padding: 6px 12px; color: var(--ink); background: linear-gradient(90deg, var(--mint), var(--gold)); border-radius: 99px; font-size: 11px; font-weight: 900; letter-spacing: .09em; box-shadow: 0 8px 20px rgba(0, 0, 0, .28); pointer-events: none; }
-.mobile-controls { position: absolute; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-between; align-items: end; padding: 0 18px calc(16px + env(safe-area-inset-bottom)); pointer-events: none; }
-.dpad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 48px); gap: 6px; pointer-events: none; }
+.mobile-controls { position: absolute; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 0 max(18px, env(safe-area-inset-right)) calc(42px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); pointer-events: none; z-index: 4; }
+.dpad { display: grid; grid-template-columns: repeat(3, 50px); grid-template-rows: repeat(2, 50px); gap: 6px; pointer-events: none; flex-shrink: 0; }
 .dpad-up { grid-column: 2; grid-row: 1; }
 .dpad-left { grid-column: 1; grid-row: 2; }
 .dpad-down { grid-column: 2; grid-row: 2; }
 .dpad-right { grid-column: 3; grid-row: 2; }
-.control-button, .drop-button { display: grid; place-items: center; pointer-events: auto; user-select: none; -webkit-user-select: none; touch-action: none; transition: transform .12s ease, background .12s ease; }
-.control-button { width: 48px; height: 48px; color: #fff; background: rgba(8,16,39,.56); border: 1px solid rgba(255,255,255,.28); border-radius: 50%; font-size: 22px; }
-.drop-button { gap: 3px; width: 78px; height: 78px; color: var(--ink); background: var(--gold); border-radius: 50%; font-size: 10px; font-weight: 900; letter-spacing: .08em; box-shadow: 0 7px 25px rgba(255, 201, 92, .34); }
+.control-button, .drop-button { display: grid; place-items: center; pointer-events: auto; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; transition: transform .12s ease, background .12s ease; }
+.control-button { width: 50px; height: 50px; color: #fff; background: rgba(8,16,39,.66); border: 1.5px solid rgba(255,255,255,.36); border-radius: 50%; font-size: 22px; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+.drop-button { gap: 3px; width: 82px; height: 82px; color: var(--ink); background: var(--gold); border-radius: 50%; font-size: 11px; font-weight: 900; letter-spacing: .08em; box-shadow: 0 7px 25px rgba(255, 201, 92, .38); flex-shrink: 0; }
 .drop-button span { font-size: 25px; line-height: .8; }
 .settings-panel { position: absolute; top: 77px; right: 27px; width: min(300px, calc(100vw - 40px)); padding: 19px; border-radius: 10px; z-index: 5; }
 .settings-head { display: flex; justify-content: space-between; margin-bottom: 17px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
@@ -110,12 +110,11 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outl
 input[type="range"] { width: 100%; accent-color: var(--gold); }
 .settings-panel .secondary-button { width: 100%; margin-top: 16px; font-size: 12px; }
 @media (max-width: 720px) {
-  #game-root { min-height: 480px; }
-  .intro-screen { padding: 14px 14px 20px; }
+  .intro-screen { padding: 14px 14px calc(38px + env(safe-area-inset-bottom)); }
   .intro-caption { padding: 10px 14px; margin-bottom: 12px; }
   .intro-progress { width: 82vw; }
   .scene-badge { font-size: 9px; padding: 6px 10px; }
-  .menu-screen { align-items: end; padding: 7vw 5vw 9vh; }
+  .menu-screen { align-items: end; padding: 7vw 5vw calc(42px + env(safe-area-inset-bottom)); }
   .menu-card { padding: 26px 24px; border-radius: 15px; }
   .brand-mark { flex-basis: 45px; width: 45px; height: 45px; font-size: 16px; }
   .brand-lockup { gap: 13px; }
@@ -137,6 +136,18 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
   .toast { top: 118px; font-size: 10px; }
   .modal-card { padding: 31px 22px; }
   .modal-actions { display: grid; }
+}
+@media (max-width: 390px) {
+  .dpad { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); gap: 5px; }
+  .control-button { width: 44px; height: 44px; font-size: 19px; }
+  .drop-button { width: 72px; height: 72px; font-size: 10px; }
+  .mobile-controls { padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  .dpad { grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(2, 42px); gap: 4px; }
+  .control-button { width: 42px; height: 42px; font-size: 18px; }
+  .drop-button { width: 68px; height: 68px; font-size: 10px; }
+  .mobile-controls { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 }
 @media (pointer: fine) and (min-width: 721px) { .mobile-controls { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

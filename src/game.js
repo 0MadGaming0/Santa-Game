@@ -342,7 +342,12 @@ class SantaHustle {
     window.addEventListener('keydown', this.boundKeyDown);
     window.addEventListener('keyup', this.boundKeyUp);
     window.addEventListener('resize', this.boundResize);
+    window.addEventListener('orientationchange', this.boundResize);
     window.addEventListener('beforeunload', this.boundUnload);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', this.boundResize);
+      window.visualViewport.addEventListener('scroll', this.boundResize);
+    }
 
     canvas.addEventListener('pointermove', (event) => {
       this.pointer = this.toCanvasPoint(event);
@@ -397,19 +402,25 @@ class SantaHustle {
   }
 
   bindHoldButton(button, direction) {
+    let activePointerId = null;
     const start = (event) => {
       event.preventDefault();
+      if (activePointerId !== null) return;
+      activePointerId = event.pointerId;
+      try { button.setPointerCapture?.(event.pointerId); } catch { /* ignore */ }
       audio.ensure();
       this.keys[direction] = true;
     };
     const end = (event) => {
       event.preventDefault();
+      if (activePointerId !== null && event.pointerId !== activePointerId) return;
+      activePointerId = null;
       this.keys[direction] = false;
     };
     button.addEventListener('pointerdown', start);
     button.addEventListener('pointerup', end);
     button.addEventListener('pointercancel', end);
-    button.addEventListener('pointerleave', end);
+    button.addEventListener('lostpointercapture', end);
   }
 
   destroy() {
@@ -420,11 +431,24 @@ class SantaHustle {
     window.removeEventListener('keydown', this.boundKeyDown);
     window.removeEventListener('keyup', this.boundKeyUp);
     window.removeEventListener('resize', this.boundResize);
+    window.removeEventListener('orientationchange', this.boundResize);
     window.removeEventListener('beforeunload', this.boundUnload);
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener('resize', this.boundResize);
+      window.visualViewport.removeEventListener('scroll', this.boundResize);
+    }
     audio.cleanup();
   }
 
+  syncViewportHeight() {
+    const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    if (vh > 0) {
+      document.documentElement.style.setProperty('--app-height', `${Math.round(vh)}px`);
+    }
+  }
+
   resize() {
+    this.syncViewportHeight();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = VIEW.w * dpr;
     canvas.height = VIEW.h * dpr;
